@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "judul": "Penerjunan KKN UNY 2026",
+      "gambar": "/images/kkn.jpeg",
+      "ringkasan": "Penerjunan KKN-M UNY 2026 di Dusun Suren Wetan menjadi awal langkah mahasiswa untuk melaksanakan pengabdian kepada masyarakat."
+    },
+    {
+      "judul": "Peduli Sampah",
+      "gambar": "/images/psampah.jpeg",
+      "ringkasan": "Kegiatan Peduli Sampah merupakan bentuk kepedulian terhadap kebersihan dan kelestarian lingkungan di Dusun Suren yang dilaksanakan setiap satu bulan sekali."
+    },
+    {
+      "judul": "Rapat Karang Taruna",
+      "gambar": "/images/kumpulpemuda.jpg",
+      "ringkasan": "Kegiatan rapat rutin pemuda-pemudi Dusun Suren Wetan menjadi wadah untuk mempererat silaturahmi, bertukar pendapat, serta membahas berbagai kegiatan dan rencana program kepemudaan."
+    },
+    {
+      "judul": "Kegiatan Hadroh",
+      "gambar": "/images/hadroh.jpeg",
+      "ringkasan": "Mengembangkan bakat dan minat peserta dalam bidang seni musik Islami dilakukan dengan melantunkan shalawat kepada Nabi Muhammad SAW yang diiringi dengan alat musik rebana atau hadroh."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "items": [
+    { "gambar": "/images/posyandu.jpg", "keterangan": "Posyandu" },
+    { "gambar": "/images/pengajianrutinan.jpg", "keterangan": "Pengajian Rutinan Ibu-Ibu" },
+    { "gambar": "/images/pengelolasampah.jpeg", "keterangan": "Pengelolaan Sampah" },
+    { "gambar": "/images/kumpulpemuda.jpg", "keterangan": "Pemuda-Pemudi Karang Taruna" },
+    { "gambar": "/images/kerjabakti.jpeg", "keterangan": "Kerja Bakti" }
+  ]
+}

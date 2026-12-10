@@ -1,0 +1,42 @@
+# ===== PENGATURAN PANEL ADMIN DUSUN SUREN WETAN =====
+backend:
+  name: github
+  repo: USERNAME/NAMA-REPOSITORY   # GANTI: akun GitHub / nama repository, contoh: pengurus-suren/website-suren
+  branch: main                     # GANTI jika cabang utama repository bukan "main"
+
+media_folder: images               # foto yang diunggah disimpan di folder images
+public_folder: /images
+
+collections:
+  - name: berita
+    label: Berita & Informasi
+    files:
+      - name: daftar-berita
+        label: Daftar Berita
+        file: data/berita.json
+        fields:
+          - label: Berita
+            name: items
+            widget: list
+            add_to_top: true       # berita baru otomatis di paling atas
+            summary: '{{fields.judul}}'
+            fields:
+              - { label: Judul, name: judul, widget: string }
+              - { label: Foto, name: gambar, widget: image }
+              - { label: Ringkasan, name: ringkasan, widget: text }
+
+  - name: galeri
+    label: Galeri
+    files:
+      - name: daftar-galeri
+        label: Foto Galeri
+        file: data/galeri.json
+        fields:
+          - label: Foto
+            name: items
+            widget: list
+            add_to_top: true       # foto baru otomatis di paling atas
+            summary: '{{fields.keterangan}}'
+            fields:
+              - { label: Foto, name: gambar, widget: image }
+              - { label: Keterangan, name: keterangan, widget: string }
