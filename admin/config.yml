@@ -1,7 +1,7 @@
 # ===== PENGATURAN PANEL ADMIN DUSUN SUREN WETAN =====
 backend:
   name: github
-  repo: USERNAME/NAMA-REPOSITORY   # GANTI: akun GitHub / nama repository, contoh: pengurus-suren/website-suren
+  repo: DusunSurenWetan/dusun-suren-wetan2026   # GANTI: akun GitHub / nama repository, contoh: pengurus-suren/website-suren
   branch: main                     # GANTI jika cabang utama repository bukan "main"
 
 media_folder: images               # foto yang diunggah disimpan di folder images
