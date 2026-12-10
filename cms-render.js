@@ -29,6 +29,7 @@
                 return;
             }
             daftar.forEach(function (item) { wadah.appendChild(bangunKartu(item)); });
+            if (window.siapkanMotion) window.siapkanMotion(wadah);   // animasi muncul
         }).catch(function () {
             wadah.textContent = '';
             wadah.appendChild(buat('p', { teks: 'Konten belum dapat dimuat. Silakan muat ulang halaman.' }));
@@ -37,21 +38,18 @@
 
     function kartuBerita(b) {
         return buat('div', { 'class': 'news-card' }, [
-            buat('img', {
-                src: b.gambar || '', alt: b.judul || '', loading: 'lazy',
-                style: 'width: 100%; height: 200px; object-fit: cover; border-radius: 8px 8px 0 0;'
-            }),
+            buat('img', { 'class': 'news-img', src: b.gambar || '', alt: b.judul || '', loading: 'lazy' }),
             buat('div', { 'class': 'news-content' }, [
-                buat('h3', { style: 'margin-bottom: 0.5rem; font-size: 1.2rem;', teks: b.judul || '' }),
-                buat('p', { style: 'font-size: 0.9rem; color: #666;', teks: b.ringkasan || '' })
+                buat('h3', { 'class': 'news-title', teks: b.judul || '' }),
+                buat('p', { 'class': 'news-text', teks: b.ringkasan || '' })
             ])
         ]);
     }
 
     function kartuGaleri(g) {
         return buat('div', { 'class': 'gallery-item' }, [
-            buat('img', { src: g.gambar || '', alt: g.keterangan || 'Foto galeri', 'class': 'gallery-img', loading: 'lazy' }),
-            buat('div', { style: 'padding: 1rem; text-align: center; font-weight: 600;', teks: g.keterangan || '' })
+            buat('img', { 'class': 'gallery-img', src: g.gambar || '', alt: g.keterangan || 'Foto galeri', loading: 'lazy' }),
+            buat('div', { 'class': 'gallery-caption', teks: g.keterangan || '' })
         ]);
     }
 
