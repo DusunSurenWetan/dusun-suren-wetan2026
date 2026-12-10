@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "judul": "Berita Baru",
+      "gambar": "/images/kopipeta2.jpeg",
+      "ringkasan": "Tempat nyantai di desa suren wetan"
+    },
+    {
       "judul": "Penerjunan KKN UNY 2026",
       "gambar": "/images/kkn.jpeg",
       "ringkasan": "Penerjunan KKN-M UNY 2026 di Dusun Suren Wetan menjadi awal langkah mahasiswa untuk melaksanakan pengabdian kepada masyarakat."
