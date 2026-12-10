@@ -1,0 +1,1209 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-green: #246B28; 
+    --light-green: #E8F5E9;
+    --accent-gold: #FBC02D;
+    --text-dark: #1E293B; 
+    --text-muted: #64748B;
+    --white: #FFFFFF;
+    /* Gradien dibuat lebih kaya untuk animasi */
+    --bg-gradient: linear-gradient(-45deg, #F4F9F4, #E2F0E3, #D5E8D6, #E8F5E9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- BACKGROUND MODERN & HIDUP --- */
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBreathing 15s ease infinite; /* Efek gradien bernapas */
+    color: var(--text-dark);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    overflow-x: hidden; /* Mencegah layar bisa digeser ke samping akibat animasi */
+}
+
+/* Animasi untuk background gradien utama */
+@keyframes gradientBreathing {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatingDots {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+/* Cahaya Aksen (Glow) Bergerak / Efek Aurora Halus */
+body::after {
+    content: '';
+    position: fixed;
+    top: -20%; left: -10%;
+    width: 60vw; height: 60vw;
+    /* Kombinasi cahaya emas dan hijau transparan */
+    background: radial-gradient(circle, rgba(251,192,45,0.06) 0%, rgba(36,107,40,0.04) 40%, rgba(255,255,255,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: floatingGlow 20s infinite alternate ease-in-out;
+}
+
+@keyframes floatingGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(15vw, 15vh) scale(1.2); }
+    100% { transform: translate(-5vw, 25vh) scale(0.9); }
+}
+/* --- HEADER (Efek Glassmorphism Modern) --- */
+header {
+    background: rgba(36, 107, 40, 0.95);
+    backdrop-filter: blur(12px); /* Efek blur ala Apple/Modern Web */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+nav ul li a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Animasi Garis Bawah saat Hover di Navigasi */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0%; height: 2px;
+    background-color: var(--accent-gold);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: var(--accent-gold);
+}
+
+nav ul li a:hover::after, nav ul li a.active::after {
+    width: 100%;
+}
+
+/* --- LAYOUT UTAMA --- */
+main {
+    min-height: 80vh;
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto; /* Menjaga konten tetap rapi di tengah pada layar besar */
+}
+
+/* Judul Section dengan Aksen Elegan */
+.section-title {
+    color: var(--primary-green);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--accent-gold);
+    border-radius: 2px;
+}
+
+/* --- KOMPONEN CARD (Soft Shadow & Clean UI) --- */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    border: 1px solid rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(36, 107, 40, 0.08);
+}
+
+/* Grid Layouts */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* --- BERITA & GALERI --- */
+.news-card, .gallery-item {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.02);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi bounce halus */
+    cursor: pointer;
+}
+
+.news-card:hover, .gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(36, 107, 40, 0.12);
+}
+
+.news-img, .gallery-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: var(--light-green);
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-img, .gallery-item:hover .gallery-img {
+    transform: scale(1.05); /* Efek zoom tipis pada gambar saat disentuh mouse */
+}
+
+.news-content {
+    padding: 1.8rem;
+    position: relative;
+    background: var(--white);
+    z-index: 2;
+}
+
+/* --- MAP IFRAME --- */
+.map-container {
+    width: 100%;
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 4px solid var(--white);
+}
+
+/* --- FOOTER --- */
+footer {
+    background: linear-gradient(to right, #1a4f1d, #246B28);
+    color: var(--light-green);
+    text-align: center;
+    padding: 2rem;
+    margin-top: auto;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    border-top: 4px solid var(--accent-gold);
+}
+
+/* Responsivitas Tambahan untuk HP */
+@media (max-width: 768px) {
+    nav ul {
+        gap: 1rem;
+        font-size: 0.85rem;
+    }
+    .logo {
+        font-size: 1.2rem;
+    }
+    main {
+        padding: 2rem 5%;
+    }
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- KHUSUS VISI & MISI --- */
+.vm-card {
+    border-top: none; 
+    position: relative;
+    overflow: hidden;
+}
+
+/* Garis gradien di atas card sebagai sentuhan elegan */
+.vm-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-gold));
+}
+
+.vm-header {
+    margin-bottom: 1.8rem;
+}
+
+.vm-header h3 {
+    color: var(--primary-green);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Garis aksen emas di bawah judul */
+.vm-line {
+    width: 45px;
+    height: 4px;
+    background-color: var(--accent-gold);
+    border-radius: 2px;
+}
+
+/* --- KHUSUS VISI & MISI --- */
+.vm-card {
+    border-top: none; 
+    position: relative;
+    overflow: hidden;
+    height: fit-content; /* Tambahan agar kotak yang tertutup tidak ikut memanjang */
+    align-self: start;
+}
+
+/* Garis gradien di atas card sebagai sentuhan elegan */
+.vm-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-gold));
+}
+
+.vm-header {
+    margin-bottom: 1.8rem;
+}
+
+.vm-header h3 {
+    color: var(--primary-green);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Garis aksen emas di bawah judul */
+.vm-line {
+    width: 45px;
+    height: 4px;
+    background-color: var(--accent-gold);
+    border-radius: 2px;
+}
+
+/* Desain Visi (Quote Style) */
+.visi-content {
+    background: rgba(232, 245, 233, 0.4); /* Hijau sangat muda */
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-green);
+}
+
+.visi-content p {
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+/* Desain Misi (List Style) */
+.misi-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.misi-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--white);
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efek saat Misi disentuh mouse */
+.misi-list li:hover {
+    transform: translateX(8px);
+    box-shadow: 0 6px 15px rgba(36, 107, 40, 0.08);
+    border-color: rgba(36, 107, 40, 0.2);
+}
+
+/* Ikon centang pada list Misi */
+.misi-check {
+    background: var(--light-green);
+    color: var(--primary-green);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.misi-list span:last-child {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --- ACCORDION VISI & MISI (KLIK UNTUK BUKA) --- */
+.accordion {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.accordion-header {
+    list-style: none; /* Menyembunyikan panah bawaan browser */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0; 
+}
+
+/* Menyembunyikan panah bawaan di browser berbasis WebKit (Chrome/Safari) */
+.accordion-header::-webkit-details-marker {
+    display: none;
+}
+
+.accordion-icon {
+    font-size: 1.1rem; /* Ukuran font disesuaikan agar rapi */
+    font-weight: 700;
+    color: var(--primary-green);
+    background: var(--light-green);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    flex-shrink: 0;
+    transform: rotate(90deg); /* Memutar ikon > menjadi mengarah ke BAWAH (v) */
+}
+
+/* Mengubah ikon (+) menjadi (x) saat kolom terbuka */
+details[open] .accordion-icon {
+    transform: rotate(-90deg); 
+    background: var(--accent-gold);
+    color: var(--white);
+}
+
+details[open] .accordion-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 1rem;
+}
+
+/* Efek kemunculan isi konten yang halus */
+.accordion-content {
+    animation: fadeInDown 0.4s ease-out forwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-header {
+    text-align: center; /* Mengembalikan posisi judul ke tengah */
+    width: 100%;
+}
+
+.welcome-header h1 {
+    color: var(--primary-green);
+    /* Ukuran font dikecilkan sedikit agar muat 1 baris penuh di layar laptop/PC */
+    font-size: 1.8rem; 
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
+
+.welcome-line {
+    width: 80px;
+    height: 4px;
+    background: var(--accent-gold);
+    margin: 0 auto 2.5rem auto; /* Mengembalikan garis emas ke tengah */
+    border-radius: 2px;
+}
+
+/* Tambahan agar di HP teksnya tetap menyesuaikan dengan baik */
+@media (max-width: 768px) {
+    .welcome-header h1 {
+        font-size: 1.4rem; 
+    }
+}
+
+.welcome-body {
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--text-dark);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    text-align: justify; /* Membuat teks rata kanan-kiri agar sangat rapi */
+}
+
+.welcome-body p {
+    margin-bottom: 1.2rem;
+}
+
+/* Kalimat penutup yang terpisah dan elegan */
+.welcome-closing {
+    text-align: center; /* Dikembalikan ke tengah untuk penekanan */
+    font-weight: 600;
+    color: var(--primary-green);
+    font-size: 1.15rem;
+    margin-top: 2.5rem;
+    padding-top: 1.8rem;
+    border-top: 1px dashed rgba(36, 107, 40, 0.3); /* Garis batas putus-putus halus */
+}   
+
+.icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+/* Animasi terangkat saat disentuh/di-hover */
+.icon-link:hover {
+    transform: translateY(-8px);
+}
+
+.icon-circle {
+    width: 65px;
+    height: 65px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+    color: var(--primary-green);
+    box-shadow: 0 5px 15px rgba(36, 107, 40, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Berubah warna menjadi emas saat ikon disentuh/di-hover */
+.icon-link:hover .icon-circle {
+    background: var(--accent-gold);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(234, 179, 8, 0.4);
+}
+
+.icon-link span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    letter-spacing: 0.5px;
+}
+
+.icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    /* Memberikan efek memantul (bouncy) yang mulus saat kursor dilepas */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    /* Memberikan warna gradien hijau agar ikon langsung terlihat menonjol dan berwarna */
+    background: linear-gradient(135deg, var(--primary-green), #3a8b3e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--white); /* Mengubah warna SVG di dalamnya menjadi putih */
+    box-shadow: 0 8px 20px rgba(36, 107, 40, 0.3); /* Bayangan 3D agar terlihat seperti tombol timbul */
+    transition: all 0.4s ease;
+    
+    /* Memanggil animasi agar ikon terus "bernapas" atau memancarkan cahaya */
+    animation: pulseGlow 2.5s infinite; 
+}
+
+/* Animasi cahaya berdetak terus-menerus (Alive Effect) */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(36, 107, 40, 0.5);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(36, 107, 40, 0); /* Cahaya menyebar dan memudar */
+        transform: scale(1.05); /* Sedikit membesar */
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(36, 107, 40, 0);
+        transform: scale(1);
+    }
+}
+
+.icon-link span {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    letter-spacing: 0.5px;
+    /* Membuat teks menyerupai tombol kapsul oval di bawah ikon */
+    background: rgba(36, 107, 40, 0.1); 
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+/* --- EFEK SAAT DISENTUH (HOVER) --- */
+.icon-link:hover {
+    transform: translateY(-10px); /* Terangkat lebih tinggi saat kursor diarahkan */
+}
+
+.icon-link:hover .icon-circle {
+    background: linear-gradient(135deg, var(--accent-gold), #eab308); /* Berubah emas */
+    color: var(--white);
+    box-shadow: 0 12px 25px rgba(234, 179, 8, 0.5);
+    animation: none; /* Mematikan animasi detak saat disentuh agar fokus ke efek terangkat */
+}
+
+.icon-link:hover span {
+    color: var(--white);
+    background: var(--accent-gold); /* Kapsul teks ikut berubah emas */
+}
+
+
+/* --- MENU NAVIGASI DROPDOWN (AKORDEON) --- */
+.nav-dropdown-container {
+    position: relative; /* Menjaga agar dropdown tetap menempel di bawah menu */
+}
+
+.nav-details {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Tampilan Menu Utama (Halaman Aktif) */
+.nav-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-gold); /* Warna emas sesuai gambar Anda */
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--accent-gold); /* Garis bawah emas */
+    transition: opacity 0.3s ease;
+}
+
+.nav-summary::-webkit-details-marker {
+    display: none; /* Menyembunyikan ikon panah bawaan browser lama */
+}
+
+/* Ikon Panah */
+.nav-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    transform: rotate(90deg); /* Diputar menjadi menghadap ke bawah (v) */
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+/* Panah berputar ke atas (^) saat menu diklik/dibuka */
+.nav-details[open] .nav-icon {
+    transform: rotate(-90deg); 
+}
+
+/* Kotak Dropdown Halaman Lainnya */
+.nav-dropdown-menu {
+    position: absolute;
+    top: 150%;
+    right: 0; /* Menyelaraskan kotak ke kanan */
+    background-color: var(--white);
+    min-width: 160px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 0.5rem 0;
+    z-index: 100; /* Memastikan kotak melayang di atas konten lain */
+    display: flex;
+    flex-direction: column;
+    animation: fadeInDropdown 0.3s ease forwards;
+    overflow: hidden;
+}
+
+.nav-dropdown-menu a {
+    color: var(--primary-green);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-dropdown-menu a:hover {
+    background-color: var(--light-green); /* Sorotan warna saat kursor menunjuk menu */
+    color: var(--primary-green);
+}
+
+/* Animasi Muncul Dropdown */
+@keyframes fadeInDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bg-galeri-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    /* Pastikan nama file sesuai dengan yang Anda simpan di folder images */
+    background-image: url('images/bg-galeri.jpg'); 
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12; /* Transparansi 12% agar terlihat redup, gelap, dan elegan */
+    mix-blend-mode: multiply; /* Membaurkan gambar dengan warna hijau dasar */
+    z-index: -3; /* Memastikan background berada paling belakang */
+    pointer-events: none; /* Menjaga agar tombol-tombol ikon tetap bisa diklik */
+}
+
+.bg-profil-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    /* Pastikan nama file sesuai dengan yang Anda simpan di folder images */
+    background-image: url('images/bg-profil.jpg'); 
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12; /* Transparansi 12% agar terlihat redup, gelap, dan elegan */
+    mix-blend-mode: multiply; /* Membaurkan gambar dengan warna hijau dasar */
+    z-index: -3; /* Memastikan background berada paling belakang */
+    pointer-events: none; /* Menjaga agar tombol-tombol ikon tetap bisa diklik */
+}
+
+/* --- MEMBUAT 4 KOLOM SEJAJAR KE SAMPING & SAMA TINGGI --- */
+.grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* Memaksa 4 kolom sejajar ke samping */
+    gap: 1.5rem !important;
+    align-items: stretch !important;
+    grid-auto-rows: 1fr !important; /* Memaksa tinggi semua kartu sama rata */
+}
+
+.grid-3 .card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.grid-3 .card p {
+    flex-grow: 1 !important;
+}
+
+/* Penyesuaian otomatis agar tetap rapi jika dibuka di layar HP/Tablet */
+@media (max-width: 1024px) {
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr) !important; /* Jadi 2 kolom di tablet */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-3 {
+        grid-template-columns: 1fr !important; /* Jadi 1 kolom memanjang ke bawah di HP */
+    }
+}
+
+/* --- GAYA HALAMAN LAYANAN & ADUAN --- */
+.aduan-section {
+    padding: 4rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.aduan-card {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.aduan-header {
+    background: linear-gradient(135deg, #1b6528 0%, #11421a 100%);
+    color: white;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-bottom: 4px solid #f59e0b; /* Aksen garis emas senada dengan judul badge */
+}
+
+.aduan-header h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    color: #ffffff;
+}
+
+.aduan-header h2::after {
+    display: none;
+}
+
+.aduan-header p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.form-aduan {
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #1e293b;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, 
+.input-group select:focus, 
+.input-group textarea:focus {
+    outline: none;
+    border-color: #16a34a;
+}
+
+.btn-kirim {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-kirim:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.4);
+}
+
+/* --- KOLOM BACKGROUND HIJAU AESTHETIC UNTUK JUDUL --- */
+.judul-badge {
+    display: inline-block; /* Membuat lebar kolom menyesuaikan panjang teks */
+    background: linear-gradient(135deg, #1b6528 0%, #11421a 100%); /* Gradasi hijau tua alami */
+    color: #f59e0b !important; /* Teks menjadi putih bersih agar kontras */
+    padding: 12px 28px; /* Ruang napas di dalam kolom */
+    border-radius: 14px; /* Sudut membulat senada dengan kartu di bawahnya */
+    border-left: 6px solid #f59e0b; /* Aksen garis kuning/emas di sisi kiri */
+    box-shadow: 0 8px 20px rgba(17, 66, 26, 0.2); /* Bayangan lembut agar terlihat timbul */
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 1.8rem;
+}
+
+/* Menghilangkan garis kuning panjang di bawah teks jika sebelumnya ada */
+.judul-badge::after {
+    display: none !important;
+}
+
+/* --- SUSUNAN RAPI IKON MENU (PC: 4 SEJAJAR, HP: 2 ATAS 2 BAWAH) --- */
+div.welcome-icon-menu {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 1.5rem !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 2.5rem auto 1rem auto !important;
+    padding: 0 10px !important;
+    box-sizing: border-box !important;
+}
+
+div.welcome-icon-menu a.icon-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-decoration: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    transition: transform 0.25s ease !important;
+}
+
+div.welcome-icon-menu a.icon-link:hover {
+    transform: translateY(-5px) !important;
+}
+
+div.welcome-icon-menu .icon-circle {
+    width: 64px !important;
+    height: 64px !important;
+    background-color: #2e7d32 !important; /* Hijau seragam */
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25) !important;
+    margin-bottom: 10px !important;
+}
+
+div.welcome-icon-menu a.icon-link span {
+    background-color: #e8f0ea !important;
+    color: #2e7d32 !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    padding: 6px 18px !important;
+    border-radius: 20px !important;
+    white-space: nowrap !important;
+}
+
+/* --- KHUSUS TAMPILAN LAYAR HP (2 ATAS, 2 BAWAH) --- */
+@media (max-width: 550px) {
+    div.welcome-icon-menu {
+        grid-template-columns: repeat(2, 1fr) !important; /* Paksa jadi 2 kolom */
+        gap: 1.5rem 1rem !important;
+        max-width: 340px !important;
+    }
+}
+
+/* --- GAYA KHUSUS BAGIAN UMKM --- */
+.umkm-section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Susunan 4 kolom sejajar di PC */
+.umkm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Desain Kartu Putih */
+.umkm-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.umkm-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* Kotak Foto & Judul Foto */
+.umkm-media {
+    margin: 0;
+    width: 100%;
+    background-color: #f8fafc;
+}
+
+.umkm-media img {
+    width: 100%;
+    height: 180px; /* Tinggi dikunci agar semua foto rata */
+    object-fit: cover; /* Memotong gambar secara proporsional tanpa gepeng */
+    display: block;
+}
+
+.umkm-media figcaption {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Isi Teks Kartu */
+.umkm-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.umkm-body h3 {
+    color: #1b6528;
+    font-size: 1.2rem;
+    margin: 0 0 0.6rem 0;
+}
+
+.umkm-body p {
+    color: #475569;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* Label Kategori (Kuliner & Jasa) */
+.badge-kuliner, .badge-jasa {
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.badge-kuliner {
+    background-color: rgba(234, 179, 8, 0.15);
+    color: #b45309;
+}
+
+.badge-jasa {
+    background-color: rgba(36, 107, 40, 0.1);
+    color: #1b6528;
+}
+
+/* Penyesuaian Otomatis untuk Layar Tablet & HP */
+@media (max-width: 992px) {
+    .umkm-grid {
+        grid-template-columns: repeat(2, 1fr); /* Jadi 2 kolom di layar tablet */
+    }
+}
+
+@media (max-width: 576px) {
+    .umkm-grid {
+        grid-template-columns: 1fr; /* Jadi 1 kolom memanjang di layar HP agar nyaman dibaca */
+    }
+}
+
+html {
+  background: #f3faf3;
+}
+
+body {
+  background: transparent !important;
+}
+
+/* ===== BACKGROUND ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #e6f4e6;
+}
+
+.cahaya {
+  position: absolute;
+  inset: 0;
+  animation: redupNyala 6s ease-in-out infinite alternate;
+}
+
+/* hijau di atas */
+.cahaya-1 {
+  background: radial-gradient(ellipse 70% 60% at 60% 0%, rgba(76, 175, 80, .65), transparent 70%);
+}
+
+/* kuning di kanan */
+.cahaya-2 {
+  background: radial-gradient(ellipse 50% 65% at 100% 55%, rgba(245, 193, 48, .45), transparent 70%);
+  animation-delay: -2s;
+}
+
+/* hijau di kiri bawah */
+.cahaya-3 {
+  background: radial-gradient(ellipse 65% 65% at 0% 90%, rgba(46, 140, 60, .50), transparent 70%);
+  animation-delay: -4s;
+}
+
+@keyframes redupNyala {
+  from { opacity: .6; }
+  to   { opacity: 3; }
+}
+
+.berita-aksi {
+    text-align: center;
+    margin: 3rem 0 1rem;
+}
+
+.btn-berita {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #1b6528 0%, #11421a 100%);
+    color: #f59e0b;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(17, 66, 26, 0.2);
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.btn-berita:hover {
+    transform: translateY(-3px);
+    background: #f59e0b;
+    color: #ffffff;
+}
+
+/* ===== HEADER: KOTAK DI AWAL, KAPSUL SAAT SCROLL ===== */
+
+/* --- KONDISI AWAL: sama seperti header asli (kotak hijau penuh) --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 1000;
+    border-radius: 0;
+    padding: 1.2rem 5%;
+    background: rgba(36, 107, 40, 0.95);
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: top .4s ease, width .4s ease, padding .4s ease,
+                border-radius .4s ease, background .4s ease,
+                box-shadow .4s ease, border-color .4s ease;
+}
+
+/* --- SETELAH SCROLL: kapsul melayang, warna sama dengan header awal --- */
+header.scrolled {
+    top: 8px;
+    width: min(600px, calc(100% - 24px));
+    padding: 8px 18px 8px 24px;
+    border-radius: 999px;
+    background: rgba(36, 107, 40, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* --- Logo --- */
+header .logo {
+    white-space: nowrap;
+    transition: font-size .4s ease;
+}
+header.scrolled .logo {
+    font-size: 1rem;
+}
+
+/* --- Menu --- */
+header .nav-summary {
+    transition: font-size .4s ease, padding .4s ease;
+}
+header.scrolled .nav-summary {
+    font-size: .92rem;
+    padding-bottom: .2rem;
+}
+
+/* --- Dropdown --- */
+header .nav-dropdown-menu {
+    top: calc(100% + 14px);
+}
+header.scrolled .nav-dropdown-menu {
+    border-radius: 20px;
+    padding: 8px;
+}
+header.scrolled .nav-dropdown-menu a {
+    border-radius: 14px;
+}
+
+/* Header fixed: beri ruang agar konten tidak tertutup */
+body {
+    padding-top: 76px;
+}
+
+@media (max-width: 768px) {
+    header { padding: 1rem 5%; }
+    header.scrolled { padding: 6px 16px 6px 18px; }
+    header.scrolled .logo { font-size: .9rem; }
+    body { padding-top: 68px; }
+}

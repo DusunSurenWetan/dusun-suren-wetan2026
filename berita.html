@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Informasi - Dusun Suren Wetan</title>
+    <meta name="description" content="Kumpulan berita dan informasi kegiatan Dusun Suren Wetan.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Dusun Suren Wetan</a>
+
+        <!-- Menu Navigasi Dropdown Khusus Halaman Berita -->
+        <nav class="nav-dropdown-container">
+            <details class="nav-details">
+                <summary class="nav-summary">
+                    <span class="current-page">Berita</span>
+                    <span class="nav-icon">&#10095;</span>
+                </summary>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="section-title">Berita & Informasi</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #666;">Kumpulan berita dan kegiatan di Dusun Suren Wetan.</p>
+
+        <div class="grid-3" data-berita><p>Memuat berita...</p></div>
+
+        <div class="berita-aksi">
+            <a href="index.html" class="btn-berita">&larr; Kembali ke Beranda</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dusun Suren Wetan. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="background.js"></script>
+    <script src="cms-render.js"></script>
+
+    <!-- Header kapsul: mengecil saat scroll -->
+    <script>
+        (function () {
+            var pillHeader = document.querySelector('header');
+            var navDetails = document.querySelector('.nav-details');
+            if (!pillHeader) return;
+
+            function toggleShrink() {
+                pillHeader.classList.toggle('scrolled', window.scrollY > 20);
+            }
+            window.addEventListener('scroll', toggleShrink, { passive: true });
+            toggleShrink();
+
+            if (navDetails) {
+                // Tutup dropdown saat klik di luar menu atau saat scroll
+                document.addEventListener('click', function (e) {
+                    if (!navDetails.contains(e.target)) navDetails.removeAttribute('open');
+                });
+                window.addEventListener('scroll', function () {
+                    navDetails.removeAttribute('open');
+                }, { passive: true });
+            }
+        })();
+    </script>
+</body>
+</html>

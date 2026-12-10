@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan & Aduan - Dusun Suren Wetan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MENU NAVIGASI (Sama dengan halaman lain) -->
+    <header>
+        <div class="logo">Dusun Suren Wetan</div>
+         <nav class="nav-dropdown-container">
+            <details class="nav-details">
+                <summary class="nav-summary">
+                    <span class="current-page">Layanan</span>
+                    <span class="nav-icon">&#10095;</span>
+                </summary>
+                
+                <div class="nav-dropdown-menu">
+                    <a href="index.html">Beranda</a>
+                    <a href="profil.html">Profil</a>
+                    <a href="infografis.html">Potensi</a>
+                    <a href="galeri.html">Galeri</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA LAYANAN & ADUAN -->
+    <section class="aduan-section">
+        <div class="card aduan-card">
+            <div class="aduan-header">
+                <h2>Layanan & Aduan Masyarakat</h2>
+                <p>Punya pertanyaan seputar Dusun Suren Wetan, atau ingin menyampaikan aduan, kritik, dan saran? Silakan isi formulir di bawah ini untuk langsung terhubung dengan pengurus dusun.</p>
+            </div>
+            
+            <form id="formLayanan" class="form-aduan">
+                <div class="input-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="asal">Asal / Domisili (Opsional)</label>
+                    <input type="text" id="asal" placeholder="Pengunjung dari Bantul">
+                </div>
+
+                <div class="input-group">
+                    <label for="jenis">Tujuan Pesan</label>
+                    <select id="jenis">
+                        <option value="Pertanyaan Seputar Dusun">Pertanyaan Seputar Dusun Suren Wetan</option>
+                        <option value="Layanan Administrasi / Surat">Layanan Administrasi / Surat</option>
+                        <option value="Kritik & Saran">Kritik & Saran</option>
+                        <option value="Aduan Fasilitas / Lingkungan">Aduan Fasilitas / Lingkungan</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="pesan">Pertanyaan atau Detail Aduan</label>
+                    <textarea id="pesan" rows="5" placeholder="Tuliskan pertanyaan atau pesan Anda secara jelas di sini..." required></textarea>
+                </div>
+
+                <button type="button" class="btn-kirim" onclick="kirimPesanWA()">Kirim Pertanyaan ke Pengurus</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SCRIPT PENGHUBUNG KE WHATSAPP PENGURUS -->
+    <script>
+        function kirimPesanWA() {
+            // GANTI ANGKA DI BAWAH INI DENGAN NOMOR WA PENGURUS (Gunakan awalan 62)
+            var nomorPengurus = "6285810230438"; 
+            
+            var nama = document.getElementById("nama").value;
+            var asal = document.getElementById("asal").value;
+            var jenis = document.getElementById("jenis").value;
+            var pesan = document.getElementById("pesan").value;
+
+            if(nama === "" || pesan === "") {
+                alert("Mohon isi Nama dan Pertanyaan/Pesan Anda terlebih dahulu.");
+                return;
+            }
+
+            // Jika kolom asal tidak diisi, beri keterangan default
+            if(asal === "") {
+                asal = "-";
+            }
+
+            // Format pesan yang akan diterima pengurus di WhatsApp
+            var teksWA = "Halo Pengurus Dusun Suren Wetan, saya pengunjung website ingin bertanya/menyampaikan pesan:%0A%0A" +
+                         "*Nama:* " + nama + "%0A" +
+                         "*Asal/Domisili:* " + asal + "%0A" +
+                         "*Tujuan:* " + jenis + "%0A" +
+                         "*Pesan:* %0A" + pesan;
+
+            // Membuka aplikasi WhatsApp secara otomatis
+            window.open("https://wa.me/" + nomorPengurus + "?text=" + teksWA, "_blank");
+        }
+    </script>
+
+
+     <footer>
+        <p>&copy; 2026 Dusun Suren Wetan. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="background.js"></script>
+
+    <script>
+        (function () {
+            var pillHeader = document.querySelector('header');
+            var navDetails = document.querySelector('.nav-details');
+            if (!pillHeader) return;
+
+            function toggleShrink() {
+                pillHeader.classList.toggle('scrolled', window.scrollY > 20);
+            }
+            window.addEventListener('scroll', toggleShrink, { passive: true });
+            toggleShrink();
+
+            if (navDetails) {
+                document.addEventListener('click', function (e) {
+                    if (!navDetails.contains(e.target)) navDetails.removeAttribute('open');
+                });
+                window.addEventListener('scroll', function () {
+                    navDetails.removeAttribute('open');
+                }, { passive: true });
+            }
+        })();
+    </script>
+</body>
+</html>
