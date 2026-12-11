@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Poppins:wght@700&display=swap');
 
 :root {
     --primary-green: #246B28; 
@@ -1435,4 +1435,24 @@ div.welcome-icon-menu a.icon-link:active span {
 }
 .grid-2 > div.card[style*="text-align: center"] img {
     flex-shrink: 0;
+}
+
+/* Teks isi: Lora */
+body,
+body * {
+    font-family: 'Lora', Georgia, serif !important;
+}
+
+/* Judul, logo, menu, dan tombol: Poppins Bold */
+h1, h1 *,
+h2, h2 *,
+h3, h3 *,
+h4, h4 *,
+.logo,
+.nav-summary, .nav-summary *,
+.nav-dropdown-menu a,
+.btn-berita,
+button {
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-weight: 700 !important;
 }
