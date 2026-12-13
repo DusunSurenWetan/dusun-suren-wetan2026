@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "judul": "Berita Terbaru",
+      "gambar": "/images/empingmlinjo.jpeg",
+      "ringkasan": "Tempat Santai Dusun Suren Wetan (Kopi Peta)"
+    },
+    {
       "judul": "Penerjunan KKN UNY 2026",
       "gambar": "/images/kkn.jpeg",
       "ringkasan": "Penerjunan KKN-M UNY 2026 di Dusun Suren Wetan menjadi awal langkah mahasiswa untuk melaksanakan pengabdian kepada masyarakat."
